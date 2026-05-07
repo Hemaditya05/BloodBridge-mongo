@@ -1,14 +1,112 @@
 # BloodBridge
-![Screenshot 2024-08-30 160700](https://github.com/user-attachments/assets/99876da1-2c7f-4422-8172-cf2ef4988c38)
-![Screenshot 2024-08-30 160717](https://github.com/user-attachments/assets/25f756e8-c960-42d0-9400-f82c66cb7c84)
-![Screenshot 2024-08-30 160731](https://github.com/user-attachments/assets/9e6edb73-3438-4ccd-b00a-eec88691af04)
-![Screenshot 2024-08-30 160812](https://github.com/user-attachments/assets/d3e746d5-dce8-4647-9c79-3825beda7d18)
-![Screenshot 2024-08-30 160828](https://github.com/user-attachments/assets/6d142071-8fe8-4c22-aaf6-7f61fab27d36)
-![Screenshot 2024-08-30 160842](https://github.com/user-attachments/assets/3cb7cb74-e30f-4695-9a11-955a57a2ab88)
-![Screenshot 2024-09-04 124718](https://github.com/user-attachments/assets/5512a769-5ade-494e-a1c5-172902111bbf)
-![Screenshot 2024-09-04 124734](https://github.com/user-attachments/assets/104d944b-4948-4828-a136-47126c4c5b19)
-![Screenshot 2024-09-04 124812](https://github.com/user-attachments/assets/a84dc922-ad1c-4038-a573-9d50f0e44a01)
-![Screenshot 2024-09-04 124824](https://github.com/user-attachments/assets/f2e437d1-1c93-4258-96af-fef19ba9418c)
-![Screenshot 2024-09-04 124838](https://github.com/user-attachments/assets/43c6d6ec-3496-4249-a7d5-48ce6c7f878d)
-![Screenshot 2024-09-04 124850](https://github.com/user-attachments/assets/785220a0-c7f4-436e-9178-2d74143fad9b)
-![Screenshot 2024-09-04 124905](https://github.com/user-attachments/assets/00512f48-186b-4959-85e3-82b009f0700b)
+
+BloodBridge is a Flask-based blood donation matching web app built to connect donors and requesters through a simple MongoDB-backed workflow. Users can register, log in, submit blood requests, view matching requests by blood type, and respond to donation opportunities from the dashboard.
+
+## Features
+
+- User registration and login with session-based authentication
+- Blood request submission with location and urgency details
+- Dashboard view that shows matching pending requests for the logged-in user's blood type
+- Request detail page for reviewing requester and request information
+- Donation confirmation flow that marks a request as donated
+- MongoDB Atlas storage for users and blood requests
+- Responsive front-end templates with custom styling
+
+## Tech Stack
+
+- Python 3
+- Flask
+- MongoDB Atlas
+- PyMongo
+- python-dotenv
+- HTML, CSS, and JavaScript
+
+## Project Structure
+
+```text
+Bloodbank/
+	app.py
+	dynamo_app.py
+	requirements.txt
+	templates/
+	static/
+```
+
+## Prerequisites
+
+- Python 3.10 or newer
+- A MongoDB Atlas cluster or other MongoDB instance
+- Git
+
+## Setup
+
+1. Clone the repository and open the `Bloodbank` folder.
+2. Create and activate a virtual environment.
+3. Install the dependencies.
+4. Configure your MongoDB connection string.
+5. Start the Flask application.
+
+### Windows
+
+```powershell
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Environment Variables
+
+Create a `.env` file in the `Bloodbank` directory and add your MongoDB connection string:
+
+```env
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/
+```
+
+The application expects `MONGO_URI` to be set before startup.
+
+## Run the App
+
+```bash
+python app.py
+```
+
+The server runs on `http://localhost:5000` by default.
+
+## Main Routes
+
+- `/` - Landing page
+- `/register` - Create a new user account
+- `/login` - Sign in
+- `/confirm` - Registration confirmation screen
+- `/dashboard` - View matching donation requests
+- `/request` - Submit a new blood request
+- `/respond/<request_id>` - Review and respond to a request
+- `/donate-blood/<request_id>` - Mark a request as donated
+
+## Data Model
+
+The app uses two MongoDB collections:
+
+- `users` - Stores user profile, email, password, and blood type
+- `requests` - Stores blood request details, requester email, location, urgency, status, and date
+
+## Screenshots
+
+The interface includes a landing page, registration flow, dashboard, request form, and request response view. Add screenshots here if you want a visual walkthrough of the app.
+
+## Notes
+
+- The current project is configured for development use with Flask debug mode enabled.
+- If you change templates or static assets, restart the app to see the updates.
+
+## License
+
+No license has been specified for this project yet.

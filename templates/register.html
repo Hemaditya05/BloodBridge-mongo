@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Bank X — Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #8B0000;
+      --black: #0A0A0A; --charcoal: #111111;
+      --surface: #161616; --border: #2a2a2a;
+      --text: #E8E8E8; --muted: #666; --white: #ffffff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh; background: var(--black);
+      color: var(--text); font-family: var(--font-body); font-weight: 300;
+    }
+
+    header {
+      padding: 1.5rem 4rem;
+      background: var(--charcoal);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 1.8rem;
+      letter-spacing: 0.05em; color: var(--white); text-decoration: none;
+    }
+    .brand span { color: var(--red); }
+    .header-nav { display: flex; gap: 2rem; list-style: none; }
+    .header-nav a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover { color: var(--red); }
+
+    main {
+      min-height: calc(100vh - 120px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    main::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .register-card {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 520px;
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      padding: 3.5rem;
+    }
+    .register-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4rem; height: 4px;
+      background: var(--red);
+    }
+    .form-tag {
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 0.8rem;
+    }
+    h2.form-title {
+      font-family: var(--font-display);
+      font-size: 3rem; color: var(--white);
+      letter-spacing: 0.03em; margin-bottom: 2.5rem;
+    }
+
+    .field { margin-bottom: 1.4rem; }
+    .field label {
+      display: block;
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      font-family: var(--font-body); font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+      appearance: none;
+    }
+    .field input:focus, .field select:focus { border-bottom-color: var(--red); }
+    .field input::placeholder { color: var(--muted); }
+    .field select { cursor: pointer; }
+    .field select option { background: var(--charcoal); }
+
+    .blood-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .blood-option { display: none; }
+    .blood-option + label {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.7rem;
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--muted); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .blood-option:checked + label {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .blood-option + label:hover { border-color: var(--red); color: var(--red); }
+    .blood-option:checked + label:hover { color: var(--white); }
+
+    /* Hidden actual select for form submission */
+    #blood-type { display: none; }
+
+    .submit-btn {
+      width: 100%; background: var(--red); color: var(--white);
+      border: none; padding: 1.1rem;
+      font-family: var(--font-display); font-size: 1.5rem;
+      letter-spacing: 0.1em; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: background 0.2s; margin-top: 1rem;
+    }
+    .submit-btn:hover { background: var(--red-dark); }
+
+    .form-footer {
+      margin-top: 1.5rem; font-size: 0.83rem;
+      color: var(--muted); text-align: center;
+    }
+    .form-footer a { color: var(--red); text-decoration: none; }
+
+    footer {
+      padding: 1.5rem 4rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      header { padding: 1.2rem 1.5rem; }
+      .register-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/" class="brand">Blood Bank<span>X</span></a>
+    <ul class="header-nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/login">Login</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="register-card">
+      <div class="form-tag">Join the Community</div>
+      <h2 class="form-title">Create Account</h2>
+
+      <form action="/register" method="post" id="reg-form">
+        <div class="field">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="field">
+          <label>Blood Type</label>
+          <div class="blood-grid">
+            <input type="radio" name="blood_pick" id="bt_ap" value="A+" class="blood-option" checked>
+            <label for="bt_ap">A+</label>
+            <input type="radio" name="blood_pick" id="bt_am" value="A-" class="blood-option">
+            <label for="bt_am">A−</label>
+            <input type="radio" name="blood_pick" id="bt_bp" value="B+" class="blood-option">
+            <label for="bt_bp">B+</label>
+            <input type="radio" name="blood_pick" id="bt_bm" value="B-" class="blood-option">
+            <label for="bt_bm">B−</label>
+            <input type="radio" name="blood_pick" id="bt_op" value="O+" class="blood-option">
+            <label for="bt_op">O+</label>
+            <input type="radio" name="blood_pick" id="bt_om" value="O-" class="blood-option">
+            <label for="bt_om">O−</label>
+            <input type="radio" name="blood_pick" id="bt_abp" value="AB+" class="blood-option">
+            <label for="bt_abp">AB+</label>
+            <input type="radio" name="blood_pick" id="bt_abm" value="AB-" class="blood-option">
+            <label for="bt_abm">AB−</label>
+          </div>
+          <!-- Hidden select that actually submits -->
+          <select id="blood-type" name="blood_type" required>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Register</button>
+      </form>
+
+      <p class="form-footer">Already have an account? <a href="/login">Sign in</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Blood Bank X. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Sync radio buttons to hidden select
+    document.querySelectorAll('.blood-option').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('blood-type').value = r.value;
+      });
+    });
+  </script>
+</body>
+</html>

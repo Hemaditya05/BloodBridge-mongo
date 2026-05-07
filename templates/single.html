@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Banking & Your Business — Blood Bank X</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #8B0000;
+      --black: #0A0A0A; --charcoal: #111;
+      --surface: #161616; --border: #222;
+      --text: #E8E8E8; --muted: #666; --white: #fff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      background: var(--black); color: var(--text);
+      font-family: var(--font-body); font-weight: 300; line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 1.6rem;
+      letter-spacing: 0.05em; color: var(--white); text-decoration: none;
+    }
+    .brand span { color: var(--red); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+
+    /* HERO */
+    .article-hero {
+      padding: 5rem 4rem 4rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px; margin: 0 auto;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 2rem; flex-wrap: wrap;
+    }
+    .article-cat {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red); border: 1px solid var(--red);
+      padding: 0.25rem 0.7rem;
+    }
+    .article-date { font-size: 0.78rem; color: var(--muted); }
+    .article-author { font-size: 0.78rem; color: var(--muted); }
+    .article-author a { color: var(--text); text-decoration: none; }
+
+    h1.article-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 6rem);
+      color: var(--white); line-height: 0.9;
+      letter-spacing: 0.02em; margin-bottom: 2rem;
+    }
+
+    /* LAYOUT */
+    .article-layout {
+      display: grid; grid-template-columns: 1fr 320px;
+      gap: 4rem; max-width: 1200px; margin: 0 auto;
+      padding: 4rem;
+    }
+
+    /* ARTICLE BODY */
+    .article-body img {
+      width: 100%; display: block;
+      margin-bottom: 2rem; filter: grayscale(20%);
+    }
+    .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .img-caption { font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+
+    .article-body p {
+      font-size: 0.95rem; color: var(--text); line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .article-body .lead {
+      font-size: 1.1rem; color: var(--text); font-weight: 400;
+      border-left: 3px solid var(--red); padding-left: 1.5rem;
+      margin-bottom: 2rem; line-height: 1.7; font-style: italic;
+    }
+    blockquote {
+      border-left: 3px solid var(--red);
+      background: var(--charcoal);
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      font-size: 1rem; font-style: italic; color: var(--text);
+    }
+
+    .tags-row { padding-top: 2rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    .tags-row a {
+      display: inline-block; margin-right: 0.5rem; margin-bottom: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tags-row a:hover { border-color: var(--red); color: var(--red); }
+
+    /* COMMENTS */
+    .comments-section { margin-top: 3rem; }
+    .comments-section h3 {
+      font-family: var(--font-display); font-size: 2rem;
+      color: var(--white); margin-bottom: 1.5rem; letter-spacing: 0.03em;
+    }
+    .comment {
+      display: flex; gap: 1rem; margin-bottom: 2rem;
+      padding-bottom: 2rem; border-bottom: 1px solid var(--border);
+    }
+    .comment:last-of-type { border-bottom: none; }
+    .comment-avatar {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.2rem; color: var(--red);
+    }
+    .comment-author { font-size: 0.85rem; font-weight: 500; color: var(--white); margin-bottom: 0.15rem; }
+    .comment-date { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .comment-text { font-size: 0.85rem; color: var(--text); line-height: 1.7; }
+    .comment-reply {
+      font-size: 0.72rem; color: var(--red); text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      display: inline-block; margin-top: 0.5rem;
+    }
+    .children { margin-left: 3rem; border-left: 1px solid var(--border); padding-left: 2rem; margin-top: 1.5rem; }
+
+    /* COMMENT FORM */
+    .comment-form { background: var(--charcoal); border: 1px solid var(--border); padding: 2.5rem; margin-top: 2rem; }
+    .comment-form h3 {
+      font-family: var(--font-display); font-size: 2rem; color: var(--white);
+      letter-spacing: 0.03em; margin-bottom: 1.5rem;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-field { margin-bottom: 1rem; }
+    .form-field label {
+      display: block; font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .form-field input, .form-field textarea {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 0.8rem 1rem; color: var(--text);
+      font-family: var(--font-body); font-size: 0.88rem; outline: none;
+      transition: border-color 0.2s; resize: vertical;
+    }
+    .form-field input:focus, .form-field textarea:focus { border-bottom-color: var(--red); }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
+    .submit-btn {
+      background: var(--red); color: var(--white); border: none;
+      padding: 0.9rem 2.5rem; font-family: var(--font-display);
+      font-size: 1.3rem; letter-spacing: 0.1em; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--red-dark); }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+    .sidebar-box {
+      background: var(--charcoal); border: 1px solid var(--border); padding: 2rem;
+    }
+    .sidebar-box h3 {
+      font-family: var(--font-display); font-size: 1.4rem; color: var(--white);
+      letter-spacing: 0.03em; margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem; border-bottom: 1px solid var(--border);
+    }
+    .search-form { display: flex; }
+    .search-form input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border);
+      border-right: none; padding: 0.7rem 1rem;
+      color: var(--text); font-family: var(--font-body);
+      font-size: 0.85rem; outline: none;
+    }
+    .search-form button {
+      background: var(--red); color: var(--white); border: none;
+      padding: 0.7rem 1rem; cursor: pointer; font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .search-form button:hover { background: var(--red-dark); }
+    .cat-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .cat-list a {
+      display: flex; justify-content: space-between;
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      padding: 0.4rem 0; border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .cat-list a:hover { color: var(--red); }
+    .cat-list a span { color: var(--border); font-size: 0.78rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal); border-top: 1px solid var(--border);
+      padding: 2rem 4rem; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.75rem; color: var(--muted); }
+    .footer-nav { display: flex; gap: 1.5rem; }
+    .footer-nav a {
+      font-size: 0.75rem; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--red); }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      width: 2rem; height: 2rem; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; font-size: 0.7rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social a:hover { border-color: var(--red); color: var(--red); }
+
+    @media (max-width: 960px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .article-hero { padding: 3rem 1.5rem; }
+      .article-layout { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+      .img-pair { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="brand">Blood Bank<span>X</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about-section">About</a></li>
+      <li><a href="index.html#blog-section" class="active">Blog</a></li>
+      <li><a href="index.html#contact-section">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <div class="article-hero">
+    <div class="article-meta">
+      <span class="article-cat">Events</span>
+      <span class="article-date">March 21, 2019</span>
+      <span class="article-author">Posted by <a href="#">Free-Template.co</a></span>
+    </div>
+    <h1 class="article-title">Banking is Good<br>for Business?<br>Why?</h1>
+  </div>
+
+  <!-- CONTENT LAYOUT -->
+  <div class="article-layout">
+    <article class="article-body">
+      <div class="img-pair">
+        <div>
+          <img src="images/img_3.jpg" alt="Article image">
+          <p class="img-caption">This is an image caption</p>
+        </div>
+        <div>
+          <img src="images/img_4.jpg" alt="Article image">
+          <p class="img-caption">This is an image caption</p>
+        </div>
+      </div>
+
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda nihil aspernatur nemo sunt, qui, harum repudiandae quisquam eaque dolore itaque quod tenetur quo quos labore?</p>
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quae expedita cumque necessitatibus ducimus debitis totam, quasi praesentium eveniet tempore possimus illo esse, facilis? Corrupti possimus quae ipsa pariatur cumque, accusantium tenetur voluptatibus incidunt reprehenderit, quidem repellat sapiente, id, earum obcaecati.</p>
+
+      <blockquote>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Provident vero tempora aliquam excepturi labore, ad soluta voluptate necessitatibus. Nulla error beatae, quam, facilis suscipit quaerat aperiam minima eveniet quis placeat.</blockquote>
+
+      <p>Eveniet deleniti accusantium nulla natus nobis nam asperiores ipsa minima laudantium vero cumque cupiditate ipsum ratione dicta, expedita quae, officiis provident harum nisi!</p>
+      <p>Accusamus, temporibus, ullam. Voluptate consectetur laborum totam sunt culpa repellat, dolore voluptas. Quaerat cum ducimus aut distinctio sit, facilis corporis ab vel alias, voluptas aliquam, expedita molestias quisquam sequi eligendi nobis ea error omnis consequatur iste deleniti illum, dolorum odit.</p>
+      <p>In adipisci corporis at delectus! Cupiditate, voluptas, in architecto odit id error reprehenderit quam quibusdam excepturi distinctio dicta laborum deserunt qui labore dignissimos necessitatibus reiciendis tenetur corporis quas explicabo exercitationem suscipit.</p>
+
+      <div class="tags-row">
+        <p style="font-size:0.75rem; color:var(--muted); margin-bottom:0.8rem;">Categories: <a href="#" style="color:var(--red); text-decoration:none;">Design</a>, <a href="#" style="color:var(--red); text-decoration:none;">Events</a></p>
+        <a href="#">#html</a>
+        <a href="#">#trends</a>
+        <a href="#">#blood-banking</a>
+      </div>
+
+      <!-- COMMENTS -->
+      <div class="comments-section">
+        <h3>6 Comments</h3>
+
+        <div class="comment">
+          <div class="comment-avatar">J</div>
+          <div>
+            <div class="comment-author">Jean Doe</div>
+            <div class="comment-date">January 9, 2018 at 2:21pm</div>
+            <p class="comment-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus, ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste iure!</p>
+            <a href="#" class="comment-reply">Reply</a>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-avatar">J</div>
+          <div style="flex:1;">
+            <div class="comment-author">Jean Doe</div>
+            <div class="comment-date">January 9, 2018 at 2:21pm</div>
+            <p class="comment-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus, ipsam impedit vitae autem.</p>
+            <a href="#" class="comment-reply">Reply</a>
+            <div class="children">
+              <div class="comment" style="border-bottom:none; padding-bottom:0;">
+                <div class="comment-avatar">J</div>
+                <div>
+                  <div class="comment-author">Jean Doe</div>
+                  <div class="comment-date">January 9, 2018 at 2:21pm</div>
+                  <p class="comment-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+                  <a href="#" class="comment-reply">Reply</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-avatar">J</div>
+          <div>
+            <div class="comment-author">Jean Doe</div>
+            <div class="comment-date">January 9, 2018 at 2:21pm</div>
+            <p class="comment-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus.</p>
+            <a href="#" class="comment-reply">Reply</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMENT FORM -->
+      <div class="comment-form">
+        <h3>Leave a Comment</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Name *</label>
+            <input type="text" id="name" placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="website">Website</label>
+          <input type="url" id="website" placeholder="https://yoursite.com">
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="6" placeholder="Share your thoughts..."></textarea>
+        </div>
+        <button type="button" class="submit-btn">Post Comment</button>
+      </div>
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3>Search</h3>
+        <div class="search-form">
+          <input type="text" placeholder="Search articles...">
+          <button type="button">→</button>
+        </div>
+      </div>
+      <div class="sidebar-box">
+        <h3>Categories</h3>
+        <ul class="cat-list">
+          <li><a href="#">Creatives <span>(12)</span></a></li>
+          <li><a href="#">News <span>(22)</span></a></li>
+          <li><a href="#">Design <span>(37)</span></a></li>
+          <li><a href="#">HTML <span>(42)</span></a></li>
+          <li><a href="#">Web Development <span>(14)</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-box">
+        <h3>About the Author</h3>
+        <p style="font-size:0.83rem; color:var(--muted); line-height:1.7;">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus itaque, autem necessitatibus voluptate quod mollitia delectus aut, sunt placeat.</p>
+        <a href="#" style="display:inline-block; margin-top:1rem; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); text-decoration:none; border-bottom:1px solid var(--red); padding-bottom:2px;">Read More →</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <script>document.write(new Date().getFullYear())</script> Blood Bank X. All rights reserved.</p>
+    <div class="footer-nav">
+      <a href="#">Terms</a>
+      <a href="#">Policy</a>
+      <a href="index.html#about-section">About</a>
+      <a href="index.html#contact-section">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="#">f</a>
+      <a href="#">t</a>
+      <a href="#">in</a>
+      <a href="#">ig</a>
+    </div>
+  </footer>
+
+</body>
+</html>

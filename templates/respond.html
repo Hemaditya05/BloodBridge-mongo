@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respond to Request — Blood Bank X</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #8B0000;
+      --black: #0A0A0A; --charcoal: #111111;
+      --surface: #161616; --border: #222;
+      --text: #E8E8E8; --muted: #666; --white: #fff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh; background: var(--black);
+      color: var(--text); font-family: var(--font-body); font-weight: 300;
+      display: flex; flex-direction: column;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      padding: 1.2rem 3rem;
+      background: var(--charcoal); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 1.6rem;
+      color: var(--white); text-decoration: none; letter-spacing: 0.05em;
+    }
+    .brand span { color: var(--red); }
+    .back-link {
+      font-size: 0.78rem; color: var(--muted); text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--red); }
+
+    /* MAIN */
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .respond-wrap { width: 100%; max-width: 700px; }
+
+    .section-tag {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-tag::before { content:''; width:1.5rem; height:1px; background:var(--red); }
+
+    h1.page-title {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white); letter-spacing: 0.03em; margin-bottom: 2.5rem;
+    }
+
+    .cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+
+    .detail-card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      position: relative;
+    }
+    .detail-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%; background: var(--red);
+    }
+    .card-label {
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 1.2rem; padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-row { margin-bottom: 0.8rem; }
+    .detail-row:last-child { margin-bottom: 0; }
+    .detail-key {
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem;
+    }
+    .detail-val { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+
+    /* URGENCY COLOR */
+    .val-high { color: #ff6b6b; }
+    .val-medium { color: #ffb347; }
+    .val-low { color: #6bffad; }
+
+    /* CTA */
+    .cta-section {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .cta-section p {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+      max-width: 450px; margin: 0 auto 2rem;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      background: var(--red); color: var(--white);
+      padding: 1.1rem 4rem;
+      font-family: var(--font-display); font-size: 1.8rem;
+      letter-spacing: 0.1em; text-decoration: none;
+      border: none; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: background 0.2s, transform 0.2s;
+    }
+    .donate-btn:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    .error-msg {
+      background: rgba(200,16,46,0.1); border: 1px solid rgba(200,16,46,0.3);
+      color: #ff6b6b; padding: 1rem 1.5rem; font-size: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .top-bar { padding: 1rem 1.5rem; }
+      .cards-row { grid-template-columns: 1fr; }
+      main { padding: 2.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="/" class="brand">Blood Bank<span>X</span></a>
+    <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+  </div>
+
+  <main>
+    <div class="respond-wrap">
+      <div class="section-tag">Donation Opportunity</div>
+      <h1 class="page-title">Respond to Blood Request</h1>
+
+      <div class="cards-row">
+        <!-- Requester Details -->
+        <div class="detail-card">
+          <div class="card-label">Requester Details</div>
+          <div class="detail-row">
+            <div class="detail-key">Full Name</div>
+            <div class="detail-val">{{ requester_data.fullname }}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Email</div>
+            <div class="detail-val">{{ requester_data.email }}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Blood Type</div>
+            <div class="detail-val" style="color:var(--red); font-family:var(--font-display); font-size:1.5rem;">
+              {{ requester_data.blood_type }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Request Details -->
+        <div class="detail-card">
+          <div class="card-label">Request Details</div>
+          <div class="detail-row">
+            <div class="detail-key">Date</div>
+            <div class="detail-val">{{ request_data.date }}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Location</div>
+            <div class="detail-val">{{ request_data.location }}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Urgency</div>
+            <div class="detail-val val-{{ request_data.urgency | lower }}">{{ request_data.urgency }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-section">
+        <p>By donating blood, you could directly save this person's life. Your contribution takes under an hour and makes a lifelong impact. Thank you for being a hero.</p>
+
+        {% if request_id %}
+          <form action="{{ url_for('donate_blood', request_id=request_id) }}" method="post">
+            <input type="hidden" name="request_id" value="{{ request_id }}">
+            <button class="donate-btn" type="submit">Donate Blood</button>
+          </form>
+        {% else %}
+          <div class="error-msg">Error: Request ID missing. Please return to the dashboard and try again.</div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function donateBlood(requestId, requesterId) {
+      fetch('/donate-blood/' + requestId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ request_id: requestId })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          alert('Thank you for donating blood!');
+          window.location.href = '/';
+        } else {
+          alert('Error donating blood. Please try again.');
+        }
+      })
+      .catch(error => console.error('Error:', error));
+    }
+  </script>
+</body>
+</html>

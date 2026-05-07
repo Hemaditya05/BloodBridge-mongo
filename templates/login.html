@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Bank X — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #8B0000;
+      --black: #0A0A0A; --charcoal: #111111;
+      --surface: #161616; --border: #2a2a2a;
+      --text: #E8E8E8; --muted: #666; --white: #ffffff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh; display: flex;
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--font-body); font-weight: 300;
+    }
+
+    .split-left {
+      flex: 0 0 45%;
+      background: var(--charcoal);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .split-left::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(200,16,46,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,16,46,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .split-left-inner { position: relative; z-index: 1; }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 2rem; letter-spacing: 0.05em;
+      color: var(--white); text-decoration: none;
+      display: block; margin-bottom: 4rem;
+    }
+    .brand span { color: var(--red); }
+    .left-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      color: var(--white); line-height: 0.9;
+      letter-spacing: 0.02em; margin-bottom: 1.5rem;
+    }
+    .left-headline span { color: var(--red); }
+    .left-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 320px; }
+    .left-dec {
+      position: absolute; bottom: 4rem; left: 4rem;
+      font-family: var(--font-display);
+      font-size: 12rem; color: rgba(200,16,46,0.04);
+      line-height: 1; letter-spacing: -0.05em;
+      user-select: none;
+    }
+
+    .split-right {
+      flex: 1;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 4rem;
+    }
+    .form-wrap { width: 100%; max-width: 400px; }
+    .form-tag {
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 1rem;
+    }
+    h2.form-title {
+      font-family: var(--font-display);
+      font-size: 2.8rem; color: var(--white);
+      letter-spacing: 0.03em; margin-bottom: 2.5rem;
+    }
+
+    /* Flash messages */
+    .flash-list { list-style: none; margin-bottom: 1.5rem; }
+    .flash-list li {
+      background: rgba(200,16,46,0.12);
+      border: 1px solid rgba(200,16,46,0.3);
+      color: #ff6b6b; padding: 0.7rem 1rem;
+      font-size: 0.83rem; margin-bottom: 0.5rem;
+    }
+
+    .field { margin-bottom: 1.5rem; }
+    .field label {
+      display: block;
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      font-family: var(--font-body); font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    .field input::placeholder { color: var(--muted); }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--red-dark); }
+
+    .form-footer {
+      margin-top: 1.5rem;
+      font-size: 0.83rem; color: var(--muted);
+      text-align: center;
+    }
+    .form-footer a { color: var(--red); text-decoration: none; }
+    .form-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .split-left { flex: 0 0 auto; padding: 2.5rem 1.5rem; min-height: 35vh; }
+      .split-right { padding: 2.5rem 1.5rem; }
+      .left-dec { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="split-left">
+    <div class="split-left-inner">
+      <a href="/index" class="brand">Blood Bank<span>X</span></a>
+      <div class="left-headline">Welcome<br><span>Back</span></div>
+      <p class="left-sub">Every login is a step toward saving lives. Your account connects you to a community of lifesavers.</p>
+    </div>
+    <div class="left-dec">BBX</div>
+  </div>
+
+  <div class="split-right">
+    <div class="form-wrap">
+      <div class="form-tag">Member Access</div>
+      <h2 class="form-title">Sign In</h2>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="flash-list">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <form action="/login" method="POST">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+
+      <p class="form-footer">Don't have an account? <a href="/register">Register here</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

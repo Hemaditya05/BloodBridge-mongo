@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Blood Bank X</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #8B0000;
+      --black: #0A0A0A; --charcoal: #111111;
+      --surface: #161616; --border: #222;
+      --text: #E8E8E8; --muted: #666; --white: #fff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      background: var(--black); color: var(--text);
+      font-family: var(--font-body); font-weight: 300;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--charcoal);
+      border-bottom: 1px solid var(--border);
+      padding: 0 3rem;
+      display: flex; align-items: stretch; justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 1.6rem;
+      letter-spacing: 0.05em; color: var(--white); text-decoration: none;
+      display: flex; align-items: center;
+    }
+    .brand span { color: var(--red); }
+    nav { display: flex; align-items: stretch; }
+    nav a {
+      display: flex; align-items: center;
+      padding: 0 1.5rem;
+      color: var(--muted); text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-left: 1px solid var(--border);
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    nav a.nav-cta {
+      background: var(--red); color: var(--white);
+      font-weight: 500;
+    }
+    nav a.nav-cta:hover { background: var(--red-dark); }
+
+    /* MAIN */
+    main { flex: 1; padding: 3rem; max-width: 1200px; width: 100%; margin: 0 auto; }
+
+    /* WELCOME BANNER */
+    .welcome-banner {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      padding: 2rem 2.5rem;
+      margin-bottom: 3rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .welcome-info h2 {
+      font-family: var(--font-display);
+      font-size: 2.2rem; color: var(--white); letter-spacing: 0.03em;
+      margin-bottom: 0.3rem;
+    }
+    .welcome-meta {
+      display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 0.5rem;
+    }
+    .meta-item { font-size: 0.82rem; color: var(--muted); }
+    .meta-item strong { color: var(--text); font-weight: 500; }
+    .blood-badge {
+      font-family: var(--font-display);
+      font-size: 2.5rem; color: var(--red);
+      background: rgba(200,16,46,0.1);
+      border: 1px solid rgba(200,16,46,0.3);
+      width: 80px; height: 80px;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .section-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem; color: var(--white); letter-spacing: 0.03em;
+    }
+    .section-tag {
+      font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section-tag::before { content: ''; display:block; width:1.5rem; height:1px; background:var(--red); }
+
+    /* TABLE */
+    .table-wrap {
+      background: var(--charcoal); border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      padding: 1rem 1.5rem;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-align: left; font-weight: 500;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+    td { padding: 1rem 1.5rem; font-size: 0.88rem; color: var(--text); }
+
+    .urgency-badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 500;
+    }
+    .urgency-high { background: rgba(200,16,46,0.15); color: #ff6b6b; border: 1px solid rgba(200,16,46,0.3); }
+    .urgency-medium { background: rgba(255,165,0,0.12); color: #ffb347; border: 1px solid rgba(255,165,0,0.25); }
+    .urgency-low { background: rgba(50,200,100,0.1); color: #6bffad; border: 1px solid rgba(50,200,100,0.2); }
+
+    .respond-btn {
+      display: inline-block;
+      background: var(--red); color: var(--white);
+      padding: 0.4rem 1.1rem;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; font-weight: 500;
+      transition: background 0.2s;
+      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    }
+    .respond-btn:hover { background: var(--red-dark); }
+
+    .empty-state {
+      background: var(--charcoal); border: 1px solid var(--border);
+      padding: 4rem; text-align: center;
+    }
+    .empty-state p { color: var(--muted); font-size: 0.9rem; }
+    .empty-icon {
+      font-family: var(--font-display); font-size: 5rem;
+      color: var(--border); line-height: 1; margin-bottom: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer p { font-size: 0.75rem; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      header { padding: 0 1.2rem; }
+      main { padding: 1.5rem; }
+      .welcome-banner { padding: 1.5rem; }
+      th, td { padding: 0.75rem 1rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/" class="brand">Blood Bank<span>X</span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/request" class="nav-cta">+ Request Blood</a>
+      <a href="/">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Welcome -->
+    <div class="welcome-banner">
+      <div class="welcome-info">
+        <h2>Welcome, {{ user.fullname }}!</h2>
+        <div class="welcome-meta">
+          <div class="meta-item"><strong>Email</strong><br>{{ user.email }}</div>
+          <div class="meta-item"><strong>Blood Type</strong><br>{{ user.blood_type }}</div>
+          <div class="meta-item"><strong>Role</strong><br>Saver Dashboard</div>
+        </div>
+      </div>
+      <div class="blood-badge">{{ user.blood_type }}</div>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="section-header">
+      <h3>Upcoming Donation Requests</h3>
+      <div class="section-tag">Live Feed</div>
+    </div>
+
+    {% if requests %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Urgency</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for request in requests %}
+          <tr>
+            <td>{{ request.date }}</td>
+            <td>{{ request.location }}</td>
+            <td>
+              <span class="urgency-badge urgency-{{ request.urgency | lower }}">
+                {{ request.urgency }}
+              </span>
+            </td>
+            <td>
+              <a href="{{ url_for('respond', requester_id=request.requester_id, request_id=request.request_id) }}" class="respond-btn">
+                Respond
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">0</div>
+      <p>No upcoming blood donation requests found.</p>
+    </div>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Blood Bank X. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

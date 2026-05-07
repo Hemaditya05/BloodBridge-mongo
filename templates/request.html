@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Blood — Blood Bank X</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #8B0000;
+      --black: #0A0A0A; --charcoal: #111111;
+      --surface: #161616; --border: #222;
+      --text: #E8E8E8; --muted: #666; --white: #fff;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh; background: var(--black);
+      color: var(--text); font-family: var(--font-body); font-weight: 300;
+      display: flex; flex-direction: column;
+    }
+
+    /* HEADER */
+    .top-bar {
+      padding: 1.2rem 3rem;
+      background: var(--charcoal); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 1.6rem;
+      color: var(--white); text-decoration: none; letter-spacing: 0.05em;
+    }
+    .brand span { color: var(--red); }
+    .user-tag {
+      font-size: 0.78rem; color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .user-tag strong { color: var(--text); }
+
+    /* MAIN LAYOUT */
+    .page {
+      flex: 1; display: grid;
+      grid-template-columns: 1fr 480px;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* LEFT PANEL */
+    .panel-left {
+      background: var(--charcoal);
+      border-right: 1px solid var(--border);
+      padding: 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .panel-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .panel-left-inner { position: relative; z-index: 1; }
+    .section-tag {
+      font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-tag::before { content: ''; width: 1.5rem; height: 1px; background: var(--red); }
+    h1.page-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5rem);
+      color: var(--white); line-height: 0.9;
+      letter-spacing: 0.02em; margin-bottom: 1.5rem;
+    }
+    h1.page-title span { color: var(--red); }
+    .page-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; max-width: 360px; }
+
+    .info-cards { margin-top: 3rem; display: flex; flex-direction: column; gap: 1px; }
+    .info-card {
+      background: var(--surface);
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .info-card-icon {
+      width: 2.2rem; height: 2.2rem; flex-shrink: 0;
+      border: 1px solid var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--red);
+    }
+    .info-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .info-card p strong { color: var(--text); display: block; margin-bottom: 0.1rem; }
+
+    /* RIGHT PANEL - FORM */
+    .panel-right {
+      background: var(--black);
+      padding: 4rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    h2.form-heading {
+      font-family: var(--font-display);
+      font-size: 2rem; color: var(--white);
+      letter-spacing: 0.03em; margin-bottom: 2.5rem;
+    }
+
+    .field { margin-bottom: 1.5rem; }
+    .field label {
+      display: block; font-size: 0.68rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 0.9rem 1rem;
+      color: var(--text); font-family: var(--font-body);
+      font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s; appearance: none;
+    }
+    .field input:focus, .field select:focus { border-bottom-color: var(--red); }
+    .field input::placeholder { color: var(--muted); }
+    .field select option { background: var(--charcoal); }
+
+    .urgency-selector { display: flex; gap: 0; margin-top: 0.5rem; }
+    .urg-option { display: none; }
+    .urg-option + label {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 0.8rem;
+      background: var(--charcoal); border: 1px solid var(--border);
+      border-right: none;
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); cursor: pointer; transition: all 0.2s;
+    }
+    .urg-option + label:last-of-type { border-right: 1px solid var(--border); }
+    .urg-option:checked + label { color: var(--white); font-weight: 500; }
+    #urg_high:checked + label { background: rgba(200,16,46,0.2); border-color: var(--red); color: #ff6b6b; }
+    #urg_medium:checked + label { background: rgba(255,165,0,0.15); border-color: rgba(255,165,0,0.5); color: #ffb347; }
+    #urg_low:checked + label { background: rgba(50,200,100,0.1); border-color: rgba(50,200,100,0.4); color: #6bffad; }
+
+    /* hidden select for submit */
+    #urgency { display: none; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--red); color: var(--white);
+      border: none; padding: 1.1rem;
+      font-family: var(--font-display); font-size: 1.6rem;
+      letter-spacing: 0.1em; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: background 0.2s; margin-top: 1.5rem;
+    }
+    .submit-btn:hover { background: var(--red-dark); }
+
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; }
+      .panel-left { padding: 2.5rem 1.5rem; min-height: auto; }
+      .panel-right { padding: 2.5rem 1.5rem; }
+      .top-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="/" class="brand">Blood Bank<span>X</span></a>
+    <div class="user-tag">Logged in as <strong>{{ user.fullname }}</strong></div>
+  </div>
+
+  <div class="page">
+    <!-- LEFT INFO -->
+    <div class="panel-left">
+      <div class="panel-left-inner">
+        <div class="section-tag">Emergency Request</div>
+        <h1 class="page-title">Request<br><span>Blood</span><br>Donation</h1>
+        <p class="page-desc">Fill in the form to connect with compatible donors in your area. Our system will process your request and notify nearby donors immediately.</p>
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="info-card-icon">⚡</div>
+            <p><strong>Instant Processing</strong>Requests are matched with donors in real-time using our smart system.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">🔒</div>
+            <p><strong>Verified Donors</strong>All donors are verified and their health records are up-to-date.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">📍</div>
+            <p><strong>Location-Aware</strong>Nearby donors are prioritized to minimize response time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="panel-right">
+      <h2 class="form-heading">New Blood Request</h2>
+
+      <form action="{{ url_for('req', email=session.user.email) }}" method="post" id="req-form">
+
+        <div class="field">
+          <label for="location">Hospital Location</label>
+          <input type="text" id="location" name="location" placeholder="Enter hospital / clinic location" required>
+        </div>
+
+        <div class="field">
+          <label for="blood_type">Blood Type Required</label>
+          <select id="blood_type" name="blood_type" required>
+            <option value="A+">A+</option>
+            <option value="A-">A−</option>
+            <option value="B+">B+</option>
+            <option value="B-">B−</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB−</option>
+            <option value="O+">O+</option>
+            <option value="O-">O−</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Urgency Level</label>
+          <div class="urgency-selector">
+            <input type="radio" name="urg_pick" id="urg_high" value="High" class="urg-option" checked>
+            <label for="urg_high">High</label>
+            <input type="radio" name="urg_pick" id="urg_medium" value="Medium" class="urg-option">
+            <label for="urg_medium">Medium</label>
+            <input type="radio" name="urg_pick" id="urg_low" value="Low" class="urg-option">
+            <label for="urg_low">Low</label>
+          </div>
+          <select id="urgency" name="urgency" required>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.urg-option').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('urgency').value = r.value;
+      });
+    });
+  </script>
+</body>
+</html>
